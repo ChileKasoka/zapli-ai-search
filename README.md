@@ -64,6 +64,8 @@ Fetch API for /api/search
 Dynamic rendering of AI-style responses
 Auto-scroll message handling
 
+intergrated TAVILY for the AI powered API and stored the secrete key in .env
+
 Key Features
 -------------
 
