@@ -1,26 +1,446 @@
-@import "tailwindcss";
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; 
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0b10;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.hero-background {
+  position: fixed;
+  inset: 0;
+
+  background-image: url("https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: none !important;
+
+  filter: brightness(0.85) contrast(1.05);
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+
+  /* LIGHT BASE OVERLAY */
+  background: radial-gradient(
+      circle at 50% 35%,
+      rgba(0, 0, 0, 0.25),
+      rgba(0, 0, 0, 0.55)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15),
+      rgba(11, 11, 16, 0.85)
+    );
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* subtle glow only */
+.hero-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(106, 92, 255, 0.08),
+    transparent 55%
+  );
+}
+
+/* =========================================
+   HERO LAYOUT
+========================================= */
+
+.hero-wrapper {
+  position: relative;
+  min-height: 220vh;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 2;
+}
+
+.hero-content,
+.hero-phase {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 0 8%;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+.hero-tag {
+  display: inline-flex;
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin-bottom: 24px;
+}
+
+.hero-content h1 {
+  max-width: 1000px;
+
+  font-size: clamp(3.4rem, 7vw, 7rem);
+  line-height: 0.95;
+  font-weight: 900;
+
+  margin-bottom: 28px;
+
+  color: #ffffff;
+
+  text-shadow: 0 20px 80px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+  max-width: 650px;
+
+  font-size: 1.2rem;
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* =========================================
+   PHASE CARDS
+========================================= */
+
+.phase-two,
+.phase-three {
+  align-items: center;
+  text-align: center;
+}
+
+.phase-card {
+  max-width: 800px;
+
+  padding: 42px;
+
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  backdrop-filter: blur(20px);
+}
+
+.phase-card h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  margin-bottom: 20px;
+}
+
+.phase-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* =========================================
+   CHAT SECTION
+========================================= */
+
+.chat-container {
+  position: relative;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(11, 11, 16, 0.98);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  z-index: 3;
+}
+
+/* smooth blending from hero → chat */
+.chat-container::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  left: 0;
+
+  width: 100%;
+  height: 140px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(11, 11, 16, 0.98)
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CHAT WINDOW
+========================================= */
+
+.chat-window {
+  flex: 1;
+
+  max-width: 1000px;
+  width: 100%;
+
+  margin: 0 auto;
+
+  padding: 120px 20px 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =========================================
+   MESSAGE BUBBLES
+========================================= */
+
+.message {
+  display: flex;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 14px 16px;
+
+  border-radius: 14px;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* user */
+.message.user .bubble {
+  background: #5cdeff;
+  color: #0b0b10;
+}
+
+/* assistant */
+.message.assistant .bubble {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.results {
+  margin-top: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+}
+
+/* CARD */
+.result-card {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 16px 18px;
+
+  border-radius: 14px;
+
+  text-decoration: none;
+
+  color: #fff;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: all 0.25s ease;
+
+  overflow: hidden;
+}
+
+/* hover */
+.result-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(106, 92, 255, 0.8);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* TITLE */
+.result-card h4 {
+  font-size: 15px;
+  font-weight: 650;
+
+  margin-bottom: 6px;
+
+  color: #ffffff;
+
+  /* prevent overflow */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-card p {
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* standard property for compatibility */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.chat-input {
+  position: sticky;
+  bottom: 0;
+
+  display: flex;
+  gap: 12px;
+
+  padding: 20px;
+
+  background: rgba(11, 11, 16, 0.95);
+
+  backdrop-filter: blur(20px);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chat-input input {
+  flex: 1;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 1px solid #30303a;
+
+  background: #111114;
+
+  color: white;
+
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: #6a5cff;
+}
+
+.chat-input button {
+  padding: 14px 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #6a5cff;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .hero-content,
+  .hero-phase {
+    padding: 0 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .bubble {
+    max-width: 90%;
+  }
+
+  .chat-input {
+    flex-direction: column;
+  }
+
+  .chat-input button {
+    width: 100%;
+  }
 }
