@@ -3,7 +3,9 @@
 
 A scroll-driven AI search experience built with Next.js, Framer Motion, and a custom chat-based UI system.
 
-This project transforms a standard search interface into an immersive AI interaction experience with motion storytelling and real-time results.
+This project transforms a standard search interface into an immersive AI interaction experience with motion and real-time results.
+
+You can access the AI powered search engine on https://zapli-ai.netlify.app/
 
 -----------------------------------------------
 
@@ -20,6 +22,10 @@ bun dev
 Then open:
 
 http://localhost:3000
+
+or the deployed instance @
+
+https://zapli-ai.netlify.app/
 
 
 app/page.tsx
